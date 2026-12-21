@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Коралл</string>
+    <string name="brand_full_name">Коралл Бьюти</string>
+    <string name="brand_tagline">Маникюр и парикмахерский зал</string>
+    <string name="mode_client">Клиент</string>
+    <string name="mode_master">Мастер</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_services">Услуги</string>
+    <string name="nav_masters">Мастера</string>
+    <string name="nav_bookings">Мои записи</string>
+    <string name="nav_schedule">Расписание</string>
+    <string name="nav_portfolio">Портфолио</string>
+    <string name="action_book_now">Записаться</string>
+    <string name="action_new_booking">Новая запись</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_close">Закрыть</string>
+    <string name="category_all">Все</string>
+    <string name="category_nails">Маникюр</string>
+    <string name="category_hair">Волосы</string>
+    <string name="empty_bookings_title">У вас пока нет записей</string>
+    <string name="empty_bookings_subtitle">Выберите услугу и удобное свободное время.</string>
+    <string name="empty_services_title">Услуги не найдены</string>
+    <string name="empty_services_subtitle">Попробуйте изменить запрос или выбрать другую категорию.</string>
+</resources>

@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized salon master/admin account granted write access to catalog, schedules, and all bookings.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Verified Google email of the master/admin."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the master/admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the admin record was created."
+        }
+      },
+      "required": ["email", "name", "createdAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Salon service item (manicure or hair) with price in UAH and duration.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["NAILS", "HAIR"] },
+        "description": { "type": "string" },
+        "priceUah": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "popular": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "description", "priceUah", "durationMinutes", "popular", "createdAt", "updatedAt"]
+    },
+    "Master": {
+      "title": "Master",
+      "description": "Salon specialist profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "specialty": { "type": "string", "enum": ["NAILS", "HAIR"] },
+        "roleTitle": { "type": "string" },
+        "experienceYears": { "type": "integer" },
+        "bio": { "type": "string" },
+        "initials": { "type": "string" },
+        "accentColorHex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "specialty", "roleTitle", "experienceYears", "bio", "initials", "accentColorHex", "createdAt", "updatedAt"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Work sample shown in the salon portfolio (no comments, likes, or ratings).",
+      "type": "object",
+      "properties": {
+        "masterId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["NAILS", "HAIR"] },
+        "imageResKey": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "priceLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["masterId", "title", "category", "priceLabel", "createdAt", "updatedAt"]
+    },
+    "DaySchedule": {
+      "title": "DaySchedule",
+      "description": "Custom working hours or day-off flag for a master on a specific date.",
+      "type": "object",
+      "properties": {
+        "masterId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "dayOff": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["masterId", "dateIso", "startMinutes", "endMinutes", "dayOff", "createdAt", "updatedAt"]
+    },
+    "BlockedSlot": {
+      "title": "BlockedSlot",
+      "description": "30-minute break or closed window set by the master.",
+      "type": "object",
+      "properties": {
+        "masterId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["masterId", "dateIso", "startMinutes", "endMinutes", "createdAt", "updatedAt"]
+    },
+    "BusySlot": {
+      "title": "BusySlot",
+      "description": "Non-PII occupancy marker mirroring a booking so clients see free vs busy time windows without exposing other clients' contact info.",
+      "type": "object",
+      "properties": {
+        "masterId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "clientUserId": { "type": "string" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "COMPLETED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["masterId", "dateIso", "startMinutes", "endMinutes", "clientUserId", "status", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Private client appointment containing PII (visible only to the booking owner and authorized masters).",
+      "type": "object",
+      "properties": {
+        "clientUserId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientPhone": { "type": "string" },
+        "masterId": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "COMPLETED", "CANCELLED"] },
+        "createdByClient": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientUserId", "clientName", "clientPhone", "masterId", "serviceId",
+        "dateIso", "startMinutes", "endMinutes", "status", "createdByClient",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized master/admin UIDs. Bootstrapped for ecare1927@gmail.com."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Public read (signed-in) service catalog; master-only write."
+    },
+    "/masters/{masterId}": {
+      "schema": { "$ref": "#/entities/Master" },
+      "description": "Public read (signed-in) salon specialists; master-only write."
+    },
+    "/portfolio_items/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Public read (signed-in) portfolio works; master-only write."
+    },
+    "/day_schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/DaySchedule" },
+      "description": "Working hours and days off per master/date; master-only write."
+    },
+    "/blocked_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/BlockedSlot" },
+      "description": "Closed 30-min intervals per master/date; master-only write."
+    },
+    "/busy_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/BusySlot" },
+      "description": "Zero-PII occupied windows mirroring bookings for client slot availability."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private booking documents readable only by booking owner or master."
+    }
+  }
+}
